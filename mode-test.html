@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mode Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a1a; color: #fff; }
+        .mode-test { background: #333; margin: 10px; padding: 15px; border-radius: 5px; }
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+        .warning { color: #ff9800; }
+        button { background: #555; color: white; border: 1px solid #777; padding: 8px; margin: 5px; cursor: pointer; border-radius: 3px; }
+        button:hover { background: #666; }
+        .question { background: #000; padding: 10px; margin: 10px 0; border-left: 3px solid #4CAF50; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Mode Testing Lab</h1>
+    
+    <div id="results"></div>
+
+    <!-- Load all modules -->
+    <script src="core/Storage.js"></script>
+    <script src="core/GameState.js"></script>
+    <script src="utils/MathUtils.js"></script>
+    <script src="scoring/WeightSystem.js"></script>
+    <script src="scoring/Statistics.js"></script>
+    <script src="modes/generators/SquareQuestionGenerator.js"></script>
+    <script src="modes/generators/PrimeQuestionGenerator.js"></script>
+    <script src="modes/generators/DivisorQuestionGenerator.js"></script>
+    <script src="modes/GameModes.js"></script>
+
+    <script>
+        const results = document.getElementById('results');
+        
+        // Initialize core systems
+        let gameState, gameModes;
+        
+        try {
+            gameState = new GameState();
+            const weightSystem = new WeightSystem(gameState);
+            const statistics = new Statistics(gameState);
+            gameModes = new GameModes(gameState, weightSystem, statistics);
+            
+            log('✅ Core systems initialized', 'success');
+        } catch (e) {
+            log('❌ Failed to initialize: ' + e.message, 'error');
+        }
+        
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = message;
+            results.appendChild(div);
+        }
+        
+        function testMode(modeId, modeName) {
+            const container = document.createElement('div');
+            container.className = 'mode-test';
+            container.innerHTML = `<h3>Testing: ${modeName} (${modeId})</h3>`;
+            
+            try {
+                // Try to start the mode
+                log(`Starting mode: ${modeId}`);
+                gameModes.startMode(modeId);
+                container.innerHTML += `<div class="success">✅ Mode started successfully</div>`;
+                
+                // Try to generate a question
+                const question = gameModes.generateQuestion();
+                if (question) {
+                    container.innerHTML += `<div class="success">✅ Question generated</div>`;
+                    container.innerHTML += `<div class="question">
+                        <strong>Question:</strong> ${JSON.stringify(question, null, 2)}
+                    </div>`;
+                } else {
+                    container.innerHTML += `<div class="warning">⚠️ No question generated</div>`;
+                }
+                
+            } catch (e) {
+                container.innerHTML += `<div class="error">❌ Error: ${e.message}</div>`;
+                container.innerHTML += `<div class="error">Stack: ${e.stack}</div>`;
+            }
+            
+            results.appendChild(container);
+        }
+        
+        // Test all new modes
+        const modesToTest = [
+            { id: 'squareo', name: 'Squareo' },
+            { id: 'find_square', name: 'Find Square' },
+            { id: 'prime_check', name: 'Prime Check' },
+            { id: 'find_prime', name: 'Find Prime' },
+            { id: 'divisibility', name: 'Divisibility' },
+            { id: 'find_divisibles', name: 'Find Divisibles' },
+            { id: 'all_divisors', name: 'All Divisors' },
+            { id: 'digit_sum', name: 'Digit Sum' }
+        ];
+        
+        // Create test buttons
+        const buttonContainer = document.createElement('div');
+        buttonContainer.innerHTML = '<h2>Test Individual Modes:</h2>';
+        
+        modesToTest.forEach(mode => {
+            const button = document.createElement('button');
+            button.textContent = `Test ${mode.name}`;
+            button.onclick = () => testMode(mode.id, mode.name);
+            buttonContainer.appendChild(button);
+        });
+        
+        results.appendChild(buttonContainer);
+        
+        // Auto-test one mode
+        setTimeout(() => {
+            log('🚀 Auto-testing Squareo mode...', 'warning');
+            testMode('squareo', 'Squareo');
+        }, 1000);
+    </script>
+</body>
+</html>

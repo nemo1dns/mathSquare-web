@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Quadratzahlen Trainer</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#6c7ef0">
+  <link rel="stylesheet" href="style.min.css">
+  <link rel="preload" href="app.bundle.js" as="script">
+  <link rel="preload" href="style.min.css" as="style">
+</head>
+<body>
+  <!-- EMERGENCY ESCAPE BUTTON -->
+  <button id="emergencyEscape" style="position: fixed; top: 10px; right: 10px; z-index: 9999; background: red; color: white; border: none; padding: 10px; border-radius: 5px; font-weight: bold; cursor: pointer; display: none;">
+    🚨 ESCAPE
+  </button>
+  
+  <div class="app" role="application" aria-label="Quadratzahlen Trainer">
+    <header>
+      <div class="logo">🎯</div>
+      <div>
+        <h1>Quadratzahlen Trainer</h1>
+        <div class="subtitle">Schnell. Spielerisch. Lernfokussiert.</div>
+      </div>
+      <div class="stats-row" aria-hidden="false">
+        <div class="chip"><div class="small">Richtig</div><div class="num" id="correct">0</div></div>
+        <div class="chip"><div class="small">Falsch</div><div class="num" id="wrong">0</div></div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="mode-pills" role="tablist" aria-label="Modi" id="modesContainer"></div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <button class="pill" id="openModiBtn">📋 Modi</button>
+        <button class="pill" id="openStatsBtn">Statistiken</button>
+        <button class="pill" id="resetAllBtn">Reset</button>
+      </div>
+    </div>
+
+    <main class="stage">
+      <div class="card">
+        <div class="question-wrap">
+          <!-- Question Text (for extended modes) -->
+          <div id="questionText" class="question-text"></div>
+          
+          <!-- Classic Question Display -->
+          <div id="classicQuestion" style="display:flex;align-items:center;gap:12px">
+            <div class="question-number" id="question">15</div>
+            <div class="equals">² =</div>
+          </div>
+          
+          <!-- Sub Question (for Squareo stage questions) -->
+          <div id="subQuestion" class="sub-question"></div>
+        </div>
+
+        <!-- Answer Containers -->
+        <div class="answer-containers">
+          <!-- Classic Number Input -->
+          <div id="answerContainer" class="input-area">
+            <input id="answer" type="number" inputmode="numeric" pattern="[0-9]*" placeholder="?" aria-label="Antwort">
+            <button id="submit" class="submit">✓ Antworten</button>
+            <div class="meta-row">
+              <div class="progress-badge" id="taskCounter">Aufgabe —</div>
+              <div class="timer" id="modeTimer">—</div>
+            </div>
+          </div>
+
+          <!-- Yes/No Buttons -->
+          <div id="yesNoContainer" class="yes-no-container">
+            <!-- Buttons will be created dynamically -->
+          </div>
+
+          <!-- Multiple Choice Buttons -->
+          <div id="multipleChoiceContainer" class="multiple-choice-container">
+            <!-- Buttons will be created dynamically -->
+          </div>
+
+          <!-- Number Pad Container (for mobile) -->
+          <div id="numberPadContainer" class="number-pad-container">
+            <!-- Number pad will be inserted here -->
+          </div>
+        </div>
+      </div>
+
+      <div id="feedback" class="feedback hidden-sm" aria-live="polite"></div>
+
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav">
+          <button class="nav-btn" id="modesBtn">
+            <div class="icon">🎯</div>
+            <div>Modi</div>
+          </button>
+          <button class="nav-btn" id="statsBtn">
+            <div class="icon">📊</div>
+            <div>Stats</div>
+          </button>
+          <button class="nav-btn" id="settingsBtn">
+            <div class="icon">⚙️</div>
+            <div>Settings</div>
+          </button>
+        </div>
+      </div>
+    </main>
+
+        <div id="timingInfo" style="margin-top:12px;color:var(--muted);font-size:13px">Letzte Antwortzeit: —   Durchschnitt: —</div>
+      </div>
+
+      <aside class="panel">
+        <h3>Herausforderungen</h3>
+        <button class="btn" id="challengeSchnelle20Up">Schnelle 20 — aufsteigend</button>
+        <button class="btn" id="challengeSchnelle20Down">Schnelle 20 — absteigend</button>
+        <button class="btn" id="challengeSchnelle20Random">20 zufällig</button>
+        <hr style="margin:12px 0;border:none;border-top:1px solid rgba(20,20,60,0.04)">
+        <h3>Übungen</h3>
+        <button class="btn" id="exercise625">625‑Modus</button>
+        <button class="btn" id="exerciseFokus">Fokus‑Modus</button>
+        <div style="height:12px"></div>
+        <h3>Stats</h3>
+        <div id="statsContent" class="small">—</div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="link">Tippe die Zahl oder nutze Enter • Großflächen‑Buttons für Mobilgeräte</div>
+      <div class="link">Version: 1.0</div>
+    </footer>
+  </div>
+
+    <!-- Bundled application -->
+  <script src="app.bundle.js"></script>
+</body>
+</html>

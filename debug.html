@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MathSquare Debug</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a1a; color: #00ff00; }
+        .error { color: #ff4444; }
+        .success { color: #44ff44; }
+        .warning { color: #ffaa44; }
+        button { background: #333; color: white; border: 1px solid #666; padding: 10px; margin: 5px; cursor: pointer; }
+        #output { background: #000; padding: 10px; border: 1px solid #333; height: 400px; overflow-y: scroll; }
+    </style>
+</head>
+<body>
+    <h1>🔧 MathSquare Debug Console</h1>
+    
+    <button onclick="testBasics()">Test Basics</button>
+    <button onclick="testMainMenu()">Test MainMenu</button>
+    <button onclick="testGameModes()">Test GameModes</button>
+    <button onclick="testNumberPad()">Test NumberPad</button>
+    <button onclick="clearOutput()">Clear</button>
+    
+    <div id="output"></div>
+
+    <!-- Load all modules -->
+    <script src="core/Storage.js"></script>
+    <script src="core/GameState.js"></script>
+    <script src="utils/MathUtils.js"></script>
+    <script src="scoring/WeightSystem.js"></script>
+    <script src="scoring/Statistics.js"></script>
+    <script src="modes/generators/SquareQuestionGenerator.js"></script>
+    <script src="modes/generators/PrimeQuestionGenerator.js"></script>
+    <script src="modes/generators/DivisorQuestionGenerator.js"></script>
+    <script src="modes/GameModes.js"></script>
+    <script src="ui/UIManager.js"></script>
+    <script src="ui/FeedbackSystem.js"></script>
+    <script src="ui/NumberPad.js"></script>
+    <script src="ui/OverlayManager.js"></script>
+    <script src="ui/MainMenu.js"></script>
+
+    <script>
+        const output = document.getElementById('output');
+        
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = new Date().toLocaleTimeString() + ' - ' + message;
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+        }
+        
+        function clearOutput() {
+            output.innerHTML = '';
+        }
+        
+        function testBasics() {
+            log('Testing basic classes...', 'info');
+            
+            try {
+                const gameState = new GameState();
+                log('✅ GameState created', 'success');
+                log('Available modes: ' + Object.keys(gameState.MODES).length, 'info');
+            } catch (e) {
+                log('❌ GameState failed: ' + e.message, 'error');
+            }
+            
+            try {
+                const result = MathUtils.isPerfectSquare(16);
+                log('✅ MathUtils works: ' + result, 'success');
+            } catch (e) {
+                log('❌ MathUtils failed: ' + e.message, 'error');
+            }
+        }
+        
+        function testMainMenu() {
+            log('Testing MainMenu...', 'info');
+            
+            try {
+                const menu = new MainMenu(
+                    (mode) => log('Mode selected: ' + mode, 'success'),
+                    () => log('Statistics requested', 'info'),
+                    () => log('Knowledge base requested', 'info')
+                );
+                log('✅ MainMenu created', 'success');
+                
+                // Test show/hide
+                menu.show();
+                log('✅ MainMenu.show() works', 'success');
+                
+                setTimeout(() => {
+                    menu.hide();
+                    log('✅ MainMenu.hide() works', 'success');
+                }, 1000);
+                
+            } catch (e) {
+                log('❌ MainMenu failed: ' + e.message, 'error');
+            }
+        }
+        
+        function testGameModes() {
+            log('Testing GameModes...', 'info');
+            
+            try {
+                const gameState = new GameState();
+                const weightSystem = new WeightSystem(gameState);
+                const statistics = new Statistics(gameState);
+                const gameModes = new GameModes(gameState, weightSystem, statistics);
+                
+                log('✅ GameModes created', 'success');
+                
+                // Test mode start
+                gameModes.startMode('random');
+                log('✅ Random mode started', 'success');
+                
+                // Test question generation
+                const question = gameModes.generateQuestion();
+                log('✅ Question generated: ' + (question ? 'success' : 'null'), question ? 'success' : 'warning');
+                
+            } catch (e) {
+                log('❌ GameModes failed: ' + e.message, 'error');
+                log('Error stack: ' + e.stack, 'error');
+            }
+        }
+        
+        function testNumberPad() {
+            log('Testing NumberPad...', 'info');
+            
+            try {
+                const numberPad = new NumberPad(
+                    (value) => log('Input: ' + value, 'info'),
+                    (value) => log('Submit: ' + value, 'success'),
+                    () => log('Delete', 'info')
+                );
+                log('✅ NumberPad created', 'success');
+                
+            } catch (e) {
+                log('❌ NumberPad failed: ' + e.message, 'error');
+            }
+        }
+        
+        // Auto-run basic test on load
+        setTimeout(() => {
+            log('🚀 Auto-running basic tests...', 'info');
+            testBasics();
+        }, 500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+MathSquare Trainer - Production Build
+=====================================
+
+Build Date: Fr 31 Okt 2025 11:29:38 CET
+Version: 2.0.0
+Build Mode: Production
+
+Files included:
+total 312
+drwxr-xr-x@ 11 julianroeth  staff     352 31 Okt 11:29 .
+drwxr-xr-x@ 20 julianroeth  staff     640 31 Okt 11:23 ..
+-rw-r--r--@  1 julianroeth  staff  106738 31 Okt 11:29 app.bundle.js
+-rw-------@  1 julianroeth  staff     267 31 Okt 11:29 data.json
+-rw-r--r--@  1 julianroeth  staff       0 31 Okt 11:29 DEPLOY_INFO.txt
+-rw-r--r--@  1 julianroeth  staff     377 31 Okt 11:29 icon.svg
+-rw-r--r--@  1 julianroeth  staff    5179 31 Okt 11:29 index.html
+-rw-r--r--@  1 julianroeth  staff     593 31 Okt 11:29 manifest.json
+-rw-r--r--@  1 julianroeth  staff     844 31 Okt 11:29 README.md
+-rw-r--r--@  1 julianroeth  staff   20457 31 Okt 11:29 style.min.css
+-rw-r--r--@  1 julianroeth  staff     589 31 Okt 11:29 sw.js
+
+Total Size: 156K
+
+Deployment Instructions:
+1. Upload all files to your web server
+2. Ensure HTTPS is enabled for PWA functionality
+3. Test on mobile devices
+4. The app can be installed as PWA on iOS/Android
+
+Features:
+- Mobile-optimized for iPhone SE
+- Custom number pad (no native keyboard)
+- Offline functionality with Service Worker
+- Progressive Web App ready
+- Modular architecture for easy extension
+
+Support: https://github.com/julianroeth/mathSquare

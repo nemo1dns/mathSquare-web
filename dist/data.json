@@ -1,0 +1,12 @@
+{
+  "modes": [
+    {"id": "random", "label": "Zufällig"},
+    {"id": "60up", "label": "60 Sekunden: 1→25"},
+    {"id": "60down", "label": "60 Sekunden: 25→1"}
+  ],
+  "theme": {
+    "primary": "#5f7bf0",
+    "accent": "#ffffff",
+    "background": "#f5f7ff"
+  }
+}

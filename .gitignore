@@ -1,0 +1,26 @@
+# Unity Project (separate repository)
+mathgameUnity/
+
+# Node modules
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+
+# APK files
+*.apk

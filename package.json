@@ -1,0 +1,39 @@
+{
+  "name": "mathsquare-trainer",
+  "version": "2.0.0",
+  "description": "Mobile-optimized math trainer for square numbers with modular architecture",
+  "main": "app.js",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "node build.js",
+    "build:prod": "node build.js --production",
+    "minify": "npm run minify:css && npm run minify:js",
+    "minify:css": "cleancss -o dist/style.min.css style.css",
+    "minify:js": "terser dist/app.bundle.js -o dist/app.min.js --compress --mangle",
+    "bundle": "node bundle.js",
+    "serve": "python3 -m http.server 8000 --directory dist",
+    "clean": "rm -rf dist/*"
+  },
+  "keywords": [
+    "math",
+    "education",
+    "mobile",
+    "pwa",
+    "training",
+    "squares"
+  ],
+  "author": "Julian Röth",
+  "license": "MIT",
+  "devDependencies": {
+    "clean-css-cli": "^5.6.2",
+    "terser": "^5.24.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/julianroeth/mathSquare.git"
+  },
+  "homepage": "https://julianroeth.github.io/mathSquare/",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
